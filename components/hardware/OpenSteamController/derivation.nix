@@ -1,5 +1,4 @@
 {
-	lib,
 	fetchFromGitHub,
 	rustPlatform,
 	pkg-config,
@@ -29,4 +28,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 		systemd
 		dbus
 	];
+
+	postInstall = ''
+		mkdir -p $out/lib/udev/rules.d
+		cp $src/99-open-steam-controller.rules $out/lib/udev/rules.d/
+	'';
 })

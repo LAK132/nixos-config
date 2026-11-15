@@ -1,16 +1,15 @@
 { config, pkgs, ... }:
 
+let
+	open-steam-controller =
+		(pkgs.callPackage ./OpenSteamController/derivation.nix {});
+in
 {
-	users.users.lak132.packages = with pkgs; [
-		(callPackage ./OpenSteamController/derivation.nix {})
+	users.users.lak132.packages = [
+		open-steam-controller
 	];
 
-	services.udev.extraRules = ''
-		SUBSYSTEMS=="usb", ATTRS{idProduct}=="1302", ATTRS{idVendor}=="28de", MODE="0666"
-		SUBSYSTEMS=="usb", ATTRS{idProduct}=="1303", ATTRS{idVendor}=="28de", MODE="0666"
-		SUBSYSTEMS=="usb", ATTRS{idProduct}=="1304", ATTRS{idVendor}=="28de", MODE="0666"
-		KERNEL=="hidraw*", ATTRS{idProduct}=="1302", ATTRS{idVendor}=="28de", MODE="0666"
-		KERNEL=="hidraw*", ATTRS{idProduct}=="1303", ATTRS{idVendor}=="28de", MODE="0666"
-		KERNEL=="hidraw*", ATTRS{idProduct}=="1304", ATTRS{idVendor}=="28de", MODE="0666"
-	'';
+	services.udev.packages = [
+		open-steam-controller
+	];
 }
