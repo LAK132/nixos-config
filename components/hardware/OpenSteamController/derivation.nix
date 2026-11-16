@@ -36,10 +36,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 		mkdir -p $out/share/applications
 		cp $src/open-steam-controller.desktop $out/share/applications/open-steam-controller.desktop
 		substituteInPlace $out/share/applications/open-steam-controller.desktop \
+			--replace-fail "Icon=controller" "Icon=input-gaming" \
 			--replace-fail "Exec=open-steam-controller" "Exec=$out/bin/open-steam-controller"
 
 		cp $src/open-steam-controller.desktop $out/share/applications/open-steam-controller-xinput.desktop
 		substituteInPlace $out/share/applications/open-steam-controller-xinput.desktop \
+			--replace-fail "Icon=controller" "Icon=input-gaming" \
 			--replace-fail "Name=Open Steam Controller" "Name=Open Steam Controller (XInput)" \
 			--replace-fail "Exec=open-steam-controller" "Exec=$out/bin/open-steam-controller --xinput-mode"
 	'';
