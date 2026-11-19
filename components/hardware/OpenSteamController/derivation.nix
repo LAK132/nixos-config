@@ -10,14 +10,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 	pname = "OpenSteamController";
 	version = "v1.3.0";
 
-	cargoHash = "sha256-KaFPSTl3NYT91Ujhutv3DYst4uv8ChDButYCUBEYHZ4=";
+	cargoHash = "sha256-7+mJhfdIQr1VmhuRSYkHhL3XU51xQF4EYe9Ongy0r+c=";
 
 	src = fetchFromGitHub {
-		owner = "LennardKittner";
+		owner = "LAK132";
 		repo = "OpenSteamController";
 		# tag = finalAttrs.version;
-		rev = "e3ed2e3ced7b003c361df4cfbab4515da6e3e403";
-		hash = "sha256-SBvF8BTVwmVpWSh1J3jh1SjdosWjUrdR3C1ZKbZoTsA=";
+		rev = "5275295e6e6bdc539e9d2278f6623e6da6238a9c";
+		hash = "sha256-TtlLCYIon0lcJEtznuYFCLzozk4V8SK574zQUCURLNw=";
 	};
 
 	nativeBuildInputs = [
