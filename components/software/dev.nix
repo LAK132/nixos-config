@@ -21,5 +21,6 @@
 		ddd
 		(callPackage ./binex/derivation.nix {})
 		(callPackage ./lak/derivation.nix {})
+		(callPackage ./wrap2nix/derivation.nix {})
 	];
 }
