@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
 			rm -rf .git
 		'';
 
-		hash = "sha256-I9r7qYGcwkhPfKiHQ1ZBo83FyajNSeSwkRcxC541vt4=";
+		hash = "sha256-nIgNYFWoQBaQeh2VmDF6MFEnakW6+8yk2lXwPbjdMNw=";
 	};
 
 	# runs out of ram in release builds
