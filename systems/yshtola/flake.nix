@@ -28,6 +28,7 @@
 				components.software.media
 				components.software.multimedia
 				components.software.office
+				components.software.reverse-engineering
 				components.software.social
 			];
 		});

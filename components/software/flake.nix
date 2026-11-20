@@ -6,6 +6,7 @@
 		media = ./media.nix;
 		multimedia = ./multimedia.nix;
 		office = ./office.nix;
+		reverse-engineering = ./reverse-engineering.nix;
 		social = ./social.nix;
 	};
 }
