@@ -16,8 +16,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 		owner = "LAK132";
 		repo = "OpenSteamController";
 		# tag = finalAttrs.version;
-		rev = "5275295e6e6bdc539e9d2278f6623e6da6238a9c";
-		hash = "sha256-TtlLCYIon0lcJEtznuYFCLzozk4V8SK574zQUCURLNw=";
+		rev = "fb379d332d1674d82b7fc3a1c924858f6a395f1b";
+		hash = "sha256-G3rxyCy7tNCKj4yArh5G234h2a43TQ/eKV1E+6LI9YI=";
 	};
 
 	nativeBuildInputs = [
