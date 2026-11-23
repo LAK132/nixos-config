@@ -1,0 +1,58 @@
+From 78c7ec783d801db65cd25422ee4bc6c05269f115 Mon Sep 17 00:00:00 2001
+From: LAK132 <lakridesagain@gmail.com>
+Date: Mon, 23 Nov 2026 21:11:27 +1030
+Subject: [PATCH] fix issue seemingly caused by operator precedence
+
+---
+ src/evdev.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/src/evdev.c b/src/evdev.c
+index 3f2a52d..22564f8 100644
+--- a/src/evdev.c
++++ b/src/evdev.c
+@@ -423,7 +423,7 @@ bool evff_property(evdev_t *dev, evidx_t index, unsigned value)
+ 
+     ie.type = EV_FF;
+     ie.code = dev->ff_array[index].id;
+-    ie.value = 0xffff * value / 100;
++    ie.value = (0xffff * value) / 100;
+ 
+     return (write(dev->fd, &ie, sizeof(ie)) == sizeof(ie));
+ }
+@@ -447,8 +447,8 @@ bool evff_constant(evdev_t *dev, evidx_t index, int level, unsigned direction, u
+ 
+     fe.type = FF_CONSTANT;
+     fe.id = dev->ff_id;
+-    fe.u.constant.level = 0x7fff * level / 100;
+-    fe.direction = 0x10000 * direction / 360;
++    fe.u.constant.level = (0x7fff * level) / 100;
++    fe.direction = (0x10000 * direction) / 360;
+     fe.replay.length = length * 1000;
+ 
+     if (ioctl(dev->fd, EVIOCSFF, &fe) == -1)
+@@ -467,8 +467,8 @@ bool evff_rumble(evdev_t *dev, evidx_t index, unsigned strong, unsigned weak, un
+ 
+     fe.type = FF_RUMBLE;
+     fe.id = dev->ff_id;
+-    fe.u.rumble.strong_magnitude = 0xffff * strong / 100;
+-    fe.u.rumble.weak_magnitude = 0xffff * weak / 100;
++    fe.u.rumble.strong_magnitude = (0xffff * strong) / 100;
++    fe.u.rumble.weak_magnitude = (0xffff * weak) / 100;
+     fe.replay.length = length * 1000;
+ 
+     if (ioctl(dev->fd, EVIOCSFF, &fe) == -1)
+@@ -489,8 +489,8 @@ bool evff_periodic(evdev_t *dev, evidx_t index, int level, unsigned direction, u
+     fe.id = dev->ff_id;
+     fe.u.periodic.waveform = FF_SINE;
+     fe.u.periodic.period = 1000;
+-    fe.u.periodic.magnitude = 0x7fff * level / 100;
+-    fe.direction = 0x10000 * direction / 360;
++    fe.u.periodic.magnitude = (0x7fff * level) / 100;
++    fe.direction = (0x10000 * direction) / 360;
+     fe.replay.length = length * 1000;
+ 
+     if (ioctl(dev->fd, EVIOCSFF, &fe) == -1)
+-- 
+2.54.0
+

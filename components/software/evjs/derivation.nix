@@ -1,5 +1,6 @@
 {
 	stdenv,
+	pkgs,
 	fetchFromGitHub,
 	autoreconfHook,
 	gcc,
@@ -12,11 +13,16 @@ stdenv.mkDerivation (finalAttrs: {
 	pname = "evjs";
 	version = "v0.1.0";
 
-	src = fetchFromGitHub {
-		owner = "shumatech";
-		repo = "evjs";
-		tag = finalAttrs.version;
-		hash = "sha256-7g5Oh3xX9SRJFiUymREdFmZzSvDQU33lIjEr7ObjtF8=";
+	src = pkgs.applyPatches {
+		src = fetchFromGitHub {
+			owner = "shumatech";
+			repo = "evjs";
+			tag = finalAttrs.version;
+			hash = "sha256-7g5Oh3xX9SRJFiUymREdFmZzSvDQU33lIjEr7ObjtF8=";
+		};
+		patches = [
+			./0001-fix-issue-seemingly-caused-by-operator-precedence.patch
+		];
 	};
 
 	nativeBuildInputs = [
