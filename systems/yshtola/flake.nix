@@ -20,6 +20,7 @@
 				components.lak132
 				components.display.plasma
 				components.hardware.bluetooth
+				components.hardware.controllers
 				components.hardware.sound
 				components.hardware.steam-controller
 				components.software.dev
