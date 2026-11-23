@@ -20,6 +20,7 @@
 		clang-tools # clang-format
 		ddd
 		(callPackage ./binex/derivation.nix {})
+		(callPackage ./evjs/derivation.nix {})
 		(callPackage ./lak/derivation.nix {})
 		(callPackage ./wrap2nix/derivation.nix {})
 	];
