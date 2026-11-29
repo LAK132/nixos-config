@@ -17,11 +17,9 @@ in
 
 	services.udev.packages = with nixpkgs-gdu-1-1.pkgs; [
 		game-devices-udev-rules
+		(pkgs.writeTextDir "etc/udev/rules.d/71-sony-motion-controls.rules" ''
+			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", KERNELS=="*054C:09CC*", ENV{ID_INPUT_ACCELEROMETER}=="1", TAG+="uaccess"
+			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", KERNELS=="*054C:05C4*", ENV{ID_INPUT_ACCELEROMETER}=="1", TAG+="uaccess"
+		'')
 	];
-
-	services.udev.extraRules = ''
-		# Overrides specifically for the DS4 gyro/accel
-		SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="09cc", ATTRS{name}=="*Motion Sensors", MODE="0666"
-		SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="05c4", ATTRS{name}=="*Motion Sensors", MODE="0666"
-	'';
 }
