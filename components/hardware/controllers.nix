@@ -18,8 +18,13 @@ in
 	services.udev.packages = with nixpkgs-gdu-1-1.pkgs; [
 		game-devices-udev-rules
 		(pkgs.writeTextDir "etc/udev/rules.d/71-sony-motion-controls.rules" ''
-			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", KERNELS=="*054C:09CC*", ENV{ID_INPUT_ACCELEROMETER}=="1", TAG+="uaccess"
 			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", KERNELS=="*054C:05C4*", ENV{ID_INPUT_ACCELEROMETER}=="1", TAG+="uaccess"
+			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", KERNELS=="*054C:09CC*", ENV{ID_INPUT_ACCELEROMETER}=="1", TAG+="uaccess"
+			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", KERNELS=="*054C:0DF2*", ENV{ID_INPUT_ACCELEROMETER}=="1", TAG+="uaccess"
+		'')
+		(pkgs.writeTextDir "etc/udev/rules.d/71-open-steam-controller-motion.rules" ''
+			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", ATTRS{id/vendor}=="054c", ATTRS{id/product}=="09cc", ENV{ID_INPUT_ACCELEROMETER}=="1", MODE="0660", TAG+="uaccess"
+			ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*|input*", ATTRS{id/vendor}=="054c", ATTRS{id/product}=="0df2", ENV{ID_INPUT_ACCELEROMETER}=="1", MODE="0660", TAG+="uaccess"
 		'')
 	];
 }
