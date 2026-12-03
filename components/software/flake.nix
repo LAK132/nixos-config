@@ -1,12 +1,33 @@
 {
-	outputs = { self, nixpkgs }: {
-		dev = ./dev.nix;
-		gaming = ./gaming.nix;
-		internet = ./internet.nix;
-		media = ./media.nix;
-		multimedia = ./multimedia.nix;
-		office = ./office.nix;
-		reverse-engineering = ./reverse-engineering.nix;
-		social = ./social.nix;
+	inputs = {
+		lak.url = "github:LAK132/lak";
+		# binex.url = "github:LAK132/binex";
+	};
+	outputs = { self, nixpkgs, ... }@inputs:
+	let
+		dev = nixpkgs.lib.modules.importApply ./dev.nix { inherit inputs; };
+	in
+	{
+		nixosModule = { config, lib, ... }: {
+			imports = [
+				dev
+				./gaming.nix
+				./internet.nix
+				./media.nix
+				./multimedia.nix
+				./office.nix
+				./reverse-engineering.nix
+				./social.nix
+			];
+
+			options.lak-config.dev.enable = lib.mkEnableOption "Dev";
+			options.lak-config.gaming.enable = lib.mkEnableOption "Gaming";
+			options.lak-config.internet.enable = lib.mkEnableOption "Internet";
+			options.lak-config.media.enable = lib.mkEnableOption "Media";
+			options.lak-config.multimedia.enable = lib.mkEnableOption "Multimedia";
+			options.lak-config.office.enable = lib.mkEnableOption "Office";
+			options.lak-config.reverse-engineering.enable = lib.mkEnableOption "Reverse engineering";
+			options.lak-config.social.enable = lib.mkEnableOption "Social";
+		};
 	};
 }

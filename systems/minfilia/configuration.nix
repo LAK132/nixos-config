@@ -44,6 +44,10 @@
 	environment.systemPackages = with pkgs; [
 		zfs
 		docker-compose
+		gparted
+		vscode
+		fastfetch
+		firefox
 	];
 
 	users.extraGroups.docker.members = [ "lak132" ];
@@ -167,4 +171,8 @@
 			};
 		};
 	};
+
+	# --- lak-config ---
+
+	lak-config.desktop = "mate";
 }

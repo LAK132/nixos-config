@@ -1,14 +1,18 @@
 {
 	inputs = {
-		display.url = ./display;
+		desktop.url = ./desktop;
 		hardware.url = ./hardware;
 		software.url = ./software;
 	};
 
-	outputs = { self, nixpkgs, display, hardware, software }: {
-		lak132 = ./lak132.nix;
-		display = display;
-		hardware = hardware;
-		software = software;
+	outputs = { self, nixpkgs, desktop, hardware, software, ... }: {
+		nixosModule = { config, lib, ... }: {
+			imports = [
+				desktop.nixosModule
+				hardware.nixosModule
+				software.nixosModule
+				./lak132.nix
+			];
+		};
 	};
 }

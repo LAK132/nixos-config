@@ -27,4 +27,12 @@
 
 	# enable CUPS to print documents
 	services.printing.enable = true;
+
+	# --- lak-config ---
+
+	lak-config = {
+		desktop = "mate";
+		dev.enable = true;
+		internet.enable = true;
+	};
 }

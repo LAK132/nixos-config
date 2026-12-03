@@ -1,7 +1,9 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
-	users.users.lak132.packages = with pkgs; [
-		firefox
-	];
+	config = lib.mkIf config.lak-config.internet.enable {
+		users.users.lak132.packages = with pkgs; [
+			firefox
+		];
+	};
 }

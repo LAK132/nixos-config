@@ -42,4 +42,13 @@
 		projects = {
 		};
 	};
+
+	# --- lak-config ---
+
+	lak-config = {
+		desktop = "mate";
+		sound.enable = true;
+		dev.enable = true;
+		internet.enable = true;
+	};
 }

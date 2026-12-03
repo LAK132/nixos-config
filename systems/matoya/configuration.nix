@@ -31,4 +31,19 @@
 
 	# Enable CUPS to print documents.
 	services.printing.enable = true;
+
+	# --- lak-config ---
+
+	lak-config = {
+		desktop = "plasma";
+		bluetooth.enable = true;
+		controllers.enable = true;
+		sound.enable = true;
+		steam-controller.enable = true;
+		dev.enable = true;
+		gaming.enable = true;
+		internet.enable = true;
+		media.enable = true;
+		social.enable = true;
+	};
 }

@@ -1,8 +1,10 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
-	users.users.lak132.packages = with pkgs; [
-		discord
-		signal-desktop
-	];
+	config = lib.mkIf config.lak-config.social.enable {
+		users.users.lak132.packages = with pkgs; [
+			discord
+			signal-desktop
+		];
+	};
 }

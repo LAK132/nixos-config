@@ -1,19 +1,21 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
-	hardware.bluetooth = {
-		enable = true;
-		powerOnBoot = true;
-		settings = {
-			General = {
-				Experimental = true;
-				FastConnectable = true;
-			};
-			Policy = {
-				AutoEnable = true;
+	config = lib.mkIf config.lak-config.bluetooth.enable {
+		hardware.bluetooth = {
+			enable = true;
+			powerOnBoot = true;
+			settings = {
+				General = {
+					Experimental = true;
+					FastConnectable = true;
+				};
+				Policy = {
+					AutoEnable = true;
+				};
 			};
 		};
-	};
 
-	services.blueman.enable = true;
+		services.blueman.enable = true;
+	};
 }
