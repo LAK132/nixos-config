@@ -40,6 +40,11 @@
 		wacom.enable = true;
 	};
 
+	services.udev.extraRules = ''
+		# sony devices (particularly cameras)
+		SUBSYSTEM=="usb", ATTR{idVendor}=="054c", MODE="0666"
+	'';
+
 # environment.systemPackages = with pkgs; [
 #   (xivlauncher.overrideAttrs (oldAttrs: {
 #     postInstall = (oldAttrs.postInstall or "") + ''
