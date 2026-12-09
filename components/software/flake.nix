@@ -1,20 +1,21 @@
 {
 	inputs = {
 		lak.url = "github:LAK132/lak";
-		# binex.url = "github:LAK132/binex";
+		binex.url = "github:LAK132/binex";
+		rye.url = "github:LAK132/rye";
 	};
 	outputs = { self, nixpkgs, ... }@inputs:
 	let
-		dev = nixpkgs.lib.modules.importApply ./dev.nix { inherit inputs; };
+		importApply = src: nixpkgs.lib.modules.importApply src { inherit inputs; };
 	in
 	{
 		nixosModule = { config, lib, ... }: {
 			imports = [
-				dev
+				(importApply ./dev.nix)
 				./gaming.nix
 				./internet.nix
 				./media.nix
-				./multimedia.nix
+				(importApply ./multimedia.nix)
 				./office.nix
 				./reverse-engineering.nix
 				./social.nix

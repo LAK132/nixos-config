@@ -1,3 +1,4 @@
+{ inputs, }:
 { config, lib, pkgs, ... }:
 
 {
@@ -5,7 +6,7 @@
 		users.users.lak132.packages = with pkgs; [
 			gimp
 			rawtherapee
-			# (callPackage ./rye/derivation.nix {})
+			inputs.rye.packages.${pkgs.stdenv.hostPlatform.system}.default
 		];
 	};
 }

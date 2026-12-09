@@ -22,7 +22,7 @@
 			clang-tools # clang-format
 			ddd
 			(callPackage ./evjs/derivation.nix {})
-			# inputs.binex.packages.${pkgs.stdenv.hostPlatform.system}.default
+			inputs.binex.packages.${pkgs.stdenv.hostPlatform.system}.default
 			inputs.lak.packages.${pkgs.stdenv.hostPlatform.system}.default
 		];
 	};
