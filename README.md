@@ -37,7 +37,13 @@ and strip it to the bare minimum:
 	boot.loader.efi.canTouchEfiVariables = true;
 	boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
-	system.stateVersion = "26.05";
+	# This value determines the NixOS release from which the default
+	# settings for stateful data, like file locations and database versions
+	# on your system were taken. It‘s perfectly fine and recommended to leave
+	# this value at the release version of the first install of this system.
+	# Before changing this value read the documentation for this option
+	# (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+	system.stateVersion = "26.11"; # Did you read the comment?
 }
 ```
 
@@ -45,14 +51,21 @@ and strip it to the bare minimum:
 ```nix
 {
 	inputs = {
-		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-		nixos-config.url = "git+file:/home/lak132/nixos-config/nixos-config";
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+		nixos-config = {
+			url = "git+file:/home/lak132/nixos-config/nixos-config";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 	};
 
 	outputs = { self, nixpkgs, nixos-config }: {
-		nixosConfigurations = nixos-config.nixosConfigurations ({
-			modules = [ ./configuration.nix ];
-		});
+		nixosConfigurations.REPLACE_WITH_SYSTEM_CHOICE = nixpkgs.lib.nixosSystem {
+			system = "x86_64-linux";
+			modules = [
+				nixos-configuration.nixosModules.REPLACE_WITH_SYSTEM_CHOICE
+				./configuration.nix
+			];
+		};
 	};
 }
 ```
