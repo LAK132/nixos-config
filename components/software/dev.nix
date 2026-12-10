@@ -11,7 +11,7 @@
 			python3
 			usbutils
 			fastfetch
-			wine
+			wine64
 			rustup
 		];
 
