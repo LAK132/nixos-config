@@ -4,6 +4,7 @@
 	};
 
 	outputs = { self, nixpkgs, filestash-nix, arion }: {
+		system = "x86_64-linux";
 		nixosModule.imports = [
 			arion.nixosModules.arion
 			filestash-nix.nixosModule {

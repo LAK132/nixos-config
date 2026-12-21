@@ -8,6 +8,7 @@
 	};
 
 	outputs = { self, nixpkgs, mobile-nixos, }: {
+		system = "aarch64-linux";
 		nixosModule.imports = [
 			(import "${mobile-nixos}/lib/configuration.nix" {
 				device = "pine64-pinephone";

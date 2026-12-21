@@ -6,39 +6,17 @@
 	};
 
 	outputs = { self, nixpkgs, components, systems, ... }: {
-		nixosModules = {
-			codingway.imports = [
+		nixosModules = builtins.mapAttrs (_: system: {
+			imports = [
+				system.nixosModule
 				components.nixosModule
-				systems.nixosModules.codingway
 			];
-			halmarut.imports = [
-				components.nixosModule
-				systems.nixosModules.halmarut
-			];
-			kicodora.imports = [
-				components.nixosModule
-				systems.nixosModules.kicodora
-			];
-			matoya.imports = [
-				components.nixosModule
-				systems.nixosModules.matoya
-			];
-			minfilia.imports = [
-				components.nixosModule
-				systems.nixosModules.minfilia
-			];
-			mylla.imports = [
-				components.nixosModule
-				systems.nixosModules.mylla
-			];
-			ryne.imports = [
-				components.nixosModule
-				systems.nixosModules.ryne
-			];
-			yshtola.imports = [
-				components.nixosModule
-				systems.nixosModules.yshtola
-			];
-		};
+		}) systems;
+
+		nixosConfigurations = builtins.mapAttrs (name: system:
+			(extra-modules: nixpkgs.lib.nixosSystem {
+				system = system.system;
+				modules = [ self.nixosModules.${name} ] ++ extra-modules;
+			})) systems;
 	};
 }
