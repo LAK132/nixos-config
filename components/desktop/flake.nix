@@ -7,8 +7,8 @@
 			];
 
 			options.lak-config.desktop = lib.mkOption {
-				type = lib.types.enum [ "mate" "plasma" ];
-				default = "mate";
+				type = lib.types.enum [ "none" "mate" "plasma" ];
+				default = "none";
 				description = "Desktop environment to use";
 			};
 		};

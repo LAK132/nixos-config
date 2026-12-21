@@ -61,6 +61,4 @@
 	};
 
 	services.desktopManager.phosh.user = "lak132";
-
-	nixpkgs.config.allowUnfree = true;
 }

@@ -8,7 +8,6 @@
 	};
 
 	outputs = { self, nixpkgs, mobile-nixos, }: {
-		nixpkgs = nixpkgs;
 		system = "aarch64-linux";
 		nixosModule.imports = [
 			(import "${mobile-nixos}/lib/configuration.nix" {
@@ -18,5 +17,10 @@
 			"${mobile-nixos}/examples/phosh/phosh.nix"
 			"${mobile-nixos}/examples/common-configuration.nix"
 		];
+
+		inherit nixpkgs;
+		config = { allowUnfree = true; };
+		packages.default =
+			nixosConfiguration: nixosConfiguration.config.mobile.outputs.default;
 	};
 }

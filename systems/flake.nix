@@ -1,5 +1,6 @@
 {
 	inputs = {
+		cahciua.url = ./cahciua;
 		codingway.url = ./codingway;
 		halmarut.url = ./halmarut;
 		kicodora.url = ./kicodora;
