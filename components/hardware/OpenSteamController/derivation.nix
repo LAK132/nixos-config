@@ -10,14 +10,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 	pname = "OpenSteamController";
 	version = "v1.3.0";
 
-	cargoHash = "sha256-7+mJhfdIQr1VmhuRSYkHhL3XU51xQF4EYe9Ongy0r+c=";
+	cargoHash = "sha256-TAJrFTPCwTnZoUOuzidFOhmn0mfv7TODibLFvWHJJH0=";
 
 	src = fetchFromGitHub {
 		owner = "LAK132";
 		repo = "OpenSteamController";
 		# tag = finalAttrs.version;
-		rev = "fb379d332d1674d82b7fc3a1c924858f6a395f1b";
-		hash = "sha256-G3rxyCy7tNCKj4yArh5G234h2a43TQ/eKV1E+6LI9YI=";
+		rev = "c42227674e6460c361b68e477f47e4b59a47d2d8";
+		hash = "sha256-uiMtsbKjaR5mnz2baCI/YqjycgQ4/yhe4SccTxQMPEI=";
 	};
 
 	nativeBuildInputs = [
@@ -43,6 +43,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 		substituteInPlace $out/share/applications/open-steam-controller-xinput.desktop \
 			--replace-fail "Icon=controller" "Icon=input-gaming" \
 			--replace-fail "Name=Open Steam Controller" "Name=Open Steam Controller (XInput)" \
-			--replace-fail "Exec=open-steam-controller" "Exec=$out/bin/open-steam-controller --xinput-mode"
+			--replace-fail "Exec=open-steam-controller" "Exec=$out/bin/open-steam-controller -e x360"
 	'';
 })
