@@ -6,13 +6,11 @@
 	};
 
 	outputs = { self, nixpkgs, desktop, hardware, software, ... }: {
-		nixosModule = { config, lib, ... }: {
-			imports = [
-				desktop.nixosModule
-				hardware.nixosModule
-				software.nixosModule
-				./lak132.nix
-			];
-		};
+		nixosModule.imports = [
+			desktop.nixosModule
+			hardware.nixosModule
+			software.nixosModule
+			./lak132.nix
+		];
 	};
 }

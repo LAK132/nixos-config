@@ -1,13 +1,14 @@
 {
 	inputs = {
-		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 		mobile-nixos = {
-			url = "github:LAK132/mobile-nixos/f297850d2a025f52e0102aa5b19730b842d64919";
+			url = "github:LAK132/mobile-nixos/96ebc3182a44b5b17e8dc5bb7c300f2310a97581";
 			flake = false;
 		};
 	};
 
 	outputs = { self, nixpkgs, mobile-nixos, }: {
+		nixpkgs = nixpkgs;
 		system = "aarch64-linux";
 		nixosModule.imports = [
 			(import "${mobile-nixos}/lib/configuration.nix" {

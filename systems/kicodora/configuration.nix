@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
 	# --- boot ---
@@ -60,7 +60,7 @@
 		wheelNeedsPassword = false;
 	};
 
-	services.xserver.desktopManager.phosh.user = "lak132";
+	services.desktopManager.phosh.user = "lak132";
 
 	nixpkgs.config.allowUnfree = true;
 }
