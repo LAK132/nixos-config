@@ -88,6 +88,15 @@
 		};
 	};
 
+	services.navidrome = {
+		enable = true;
+		openFirewall = true;
+		settings = {
+			MusicFolder = "/mnt/navidrome/music";
+			PlaylistsPath = "/mnt/navidrome/playlists";
+		};
+	};
+
 	virtualisation.arion = {
 		backend = "docker";
 		projects.nginx-hosting.settings = {
