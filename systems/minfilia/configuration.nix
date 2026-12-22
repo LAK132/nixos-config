@@ -67,6 +67,27 @@
 
 	services.zfs.autoScrub.enable = true;
 
+	nix.settings = {
+		substituters = [
+			"https://cache.flox.dev"
+		];
+		trusted-public-keys = [
+			"flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
+		];
+	};
+	nixpkgs.config.cudaSupport = true;
+	services.jellyfin = {
+		enable = true;
+		openFirewall = true;
+		cacheDir = "/mnt/jellyfin/cache";
+		dataDir = "/mnt/jellyfin/data";
+		hardwareAcceleration = {
+			enable = true;
+			device = "/dev/dri/by-path/pci-0000:41:00.0-render";
+			type = "nvenc";
+		};
+	};
+
 	virtualisation.arion = {
 		backend = "docker";
 		projects.nginx-hosting.settings = {
