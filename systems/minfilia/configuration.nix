@@ -4,9 +4,12 @@
 	# --- boot ---
 
 	boot = {
-		kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;
+		kernelPackages = pkgs.linuxPackages_6_6;
 		supportedFilesystems = [ "zfs" ];
-		zfs.extraPools = [ "data1" ];
+		zfs = {
+			extraPools = [ "data1" ];
+			forceImportRoot = false;
+		};
 	};
 
 	# --- networking ---
@@ -24,10 +27,12 @@
 			5357 # wsdd
 			445 139
 			8334 # filebrowser
+			25565 25575 # minecraft
 		];
 		firewall.allowedUDPPorts = [
 			3702 # wsdd
 			137 138
+			25565 25575 # minecraft
 		];
 	};
 
@@ -47,6 +52,12 @@
 		gparted
 		vscode
 		fastfetch
+		speedtest-cli
+		unzip
+		javaPackages.compiler.temurin-bin.jre-21
+	];
+
+	users.users.lak132.packages = with pkgs; [
 		firefox
 	];
 
@@ -90,30 +101,29 @@
 	services.samba-wsdd.enable = true; # make shared visible for Win10 clients
 	services.samba = {
 		enable = true;
-		enableNmbd = true;
-		enableWinbindd = true;
+		nmbd.enable = true;
+		winbindd.enable = true;
 		openFirewall = true;
-		securityType = "user";
-		extraConfig = ''
-			workgroup = WORKGROUP
-			server string = MINFILIA
-			server role = standalone
-			netbios name = MINFILIA
-			security = user
-			#user sendfile = yes
-			min protocol = smb2
-			# max protocol = smb3
-			# note: localhost is the ipv6 localhost ::1
-			hosts allow = 192.168.0.0/16 127.0.0.1 localhost
-			hosts deny = 0.0.0.0/0
-			guest account = nobody
-			map to guest = bad user
-			# map to guest = never
-			# valid users = lak132, nobody
-			veto files = /._*/.DS_Store/
-			delete veto files = yes
-		'';
-		shares = {
+		settings = {
+			global = {
+				"workgroup" = "WORKGROUP";
+				"server string" = "MINFILIA";
+				"server role" = "standalone";
+				"netbios name" = "MINFILIA";
+				"security" = "user";
+				# "user sendfile" = "yes";
+				"min protocol" = "smb2";
+				# "max protocol" = "smb3";
+				# note: local host is the ipv6 localhost ::1
+				"hosts allow" = "192.168.0.0/16 127.0.0.1 localhost";
+				"hosts deny" = "0.0.0.0/0";
+				"guest account" = "nobody";
+				"map to guest" = "bad user";
+				# "map to guest" = "never";
+				# "valid users" = "lak132, nobody";
+				"veto files" = "/._*/.DS_Store/";
+				"delete veto files" = "yes";
+			};
 			Public = {
 				path = "/mnt/nas/Public";
 				browseable = "yes";
