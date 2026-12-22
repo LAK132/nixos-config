@@ -87,45 +87,6 @@
 		};
 	};
 
-	services.nextcloud = {
-		enable = false;
-		package = pkgs.nextcloud27;
-		maxUploadSize = "10G";
-		datadir = "/mnt/nextcloud/data";
-		# hostName = "localhost";
-		# https = true;
-		config = {
-			# adminpassFile = "${pkgs.writeText "adminpass" "test123"}";
-			dbtype = "pgsql";
-			dbuser = "nextcloud";
-			dbhost = "/run/postgresql";
-			dbname = "nextcloud";
-		};
-		extraOptions = {
-			"bulkupload.enabled" = true;
-		};
-		caching.redis = true;
-		configureRedis = true;
-	};
-
-	services.postgresql = {
-		enable = true;
-		package = pkgs.postgresql_13;
-		dataDir = "/mnt/postgres/database";
-		ensureDatabases = [ "nextcloud" ];
-		ensureUsers = [
-			{
-				name = "nextcloud";
-				ensurePermissions."DATABASE nextcloud" = "ALL PRIVILEGES";
-			}
-		];
-	};
-
-	systemd.services."nextcloud-setup" = {
-		requires = [ "postgresql.service" ];
-		after = [ "postgresql.service" ];
-	};
-
 	services.samba-wsdd.enable = true; # make shared visible for Win10 clients
 	services.samba = {
 		enable = true;
