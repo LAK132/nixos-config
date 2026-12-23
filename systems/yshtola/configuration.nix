@@ -64,6 +64,12 @@
 
 	# --- software ---
 
+	users.users.lak132.packages = with pkgs; [
+		nicotine-plus
+		beets
+		kdePackages.partitionmanager
+	];
+
 	nixpkgs.config.allowUnfree = true;
 
 	programs.virt-manager.enable = true;
