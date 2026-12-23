@@ -67,6 +67,9 @@
 	users.users.lak132.packages = with pkgs; [
 		nicotine-plus
 		beets
+	];
+
+	environment.systemPackages = with pkgs; [
 		kdePackages.partitionmanager
 	];
 
