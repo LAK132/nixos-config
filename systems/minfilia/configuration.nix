@@ -80,7 +80,7 @@
 		enable = true;
 		openFirewall = true;
 		cacheDir = "/mnt/jellyfin/cache";
-		dataDir = "/mnt/jellyfin/data";
+		dataDir = "/mnt/nas/LAK132/Jellfin";
 		hardwareAcceleration = {
 			enable = true;
 			device = "/dev/dri/by-path/pci-0000:41:00.0-render";
@@ -93,8 +93,8 @@
 		openFirewall = true;
 		settings = {
 			Address = "0.0.0.0";
-			MusicFolder = "/mnt/navidrome/music";
-			PlaylistsPath = "/mnt/navidrome/playlists";
+			MusicFolder = "/mnt/nas/LAK132/Navidrome/Music";
+			PlaylistsPath = "/mnt/nas/LAK132/Navidrome/Playlists";
 		};
 	};
 
