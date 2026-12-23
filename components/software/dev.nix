@@ -13,11 +13,11 @@
 			fastfetch
 			wine64
 			rustup
+			gparted
 		];
 
 		users.users.lak132.packages = with pkgs; [
 			winetricks
-			gparted
 			vscode
 			clang-tools # clang-format
 			ddd
