@@ -92,6 +92,7 @@
 		enable = true;
 		openFirewall = true;
 		settings = {
+			Address = "0.0.0.0";
 			MusicFolder = "/mnt/navidrome/music";
 			PlaylistsPath = "/mnt/navidrome/playlists";
 		};
