@@ -66,7 +66,14 @@
 
 	users.users.lak132.packages = with pkgs; [
 		nicotine-plus
-		beets
+		(pkgs.python314Packages.beets.override {
+			pluginOverrides = {
+				beetcamp = {
+					enable = true;
+					propagatedBuildInputs = [ pkgs.python314Packages.beetcamp ];
+				};
+			};
+		})
 	];
 
 	environment.systemPackages = with pkgs; [
