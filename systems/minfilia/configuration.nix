@@ -100,6 +100,8 @@
 			Address = "0.0.0.0";
 			MusicFolder = "/mnt/nas/LAK132/Navidrome/Music";
 			PlaylistsPath = "/mnt/nas/LAK132/Navidrome/Playlists";
+			CoverArtPriority = "cover.jpg, cover.png";
+			DiscArtPriority = "";
 		};
 	};
 
