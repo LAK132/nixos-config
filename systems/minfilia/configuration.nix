@@ -75,7 +75,12 @@
 			"flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
 		];
 	};
-	nixpkgs.config.cudaSupport = true;
+	# nixpkgs.config.cudaSupport = true;
+	nixpkgs.overlays = [(final: prev: {
+		jellfin-ffmpeg = prev.jellyfin-ffmpeg.override {
+			cudaSupport = true;
+		};
+	})];
 	services.jellyfin = {
 		enable = true;
 		openFirewall = true;
