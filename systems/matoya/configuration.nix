@@ -29,6 +29,10 @@
 
 	nixpkgs.config.allowUnfree = true;
 
+	users.users.lak132.packages = with pkgs; [
+		abcde
+	];
+
 	# Enable CUPS to print documents.
 	services.printing.enable = true;
 
