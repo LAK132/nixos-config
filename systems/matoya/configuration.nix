@@ -47,6 +47,7 @@
 		dev.enable = true;
 		gaming.enable = true;
 		internet.enable = true;
+		management.enable = true;
 		media.enable = true;
 		social.enable = true;
 	};

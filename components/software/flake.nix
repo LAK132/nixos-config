@@ -14,6 +14,7 @@
 				(importApply ./dev.nix)
 				./gaming.nix
 				./internet.nix
+				./management.nix
 				./media.nix
 				(importApply ./multimedia.nix)
 				./office.nix
@@ -24,6 +25,7 @@
 			options.lak-config.dev.enable = lib.mkEnableOption "Dev";
 			options.lak-config.gaming.enable = lib.mkEnableOption "Gaming";
 			options.lak-config.internet.enable = lib.mkEnableOption "Internet";
+			options.lak-config.management.enable = lib.mkEnableOption "Management";
 			options.lak-config.media.enable = lib.mkEnableOption "Media";
 			options.lak-config.multimedia.enable = lib.mkEnableOption "Multimedia";
 			options.lak-config.office.enable = lib.mkEnableOption "Office";
