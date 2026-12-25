@@ -85,7 +85,7 @@
 		enable = true;
 		openFirewall = true;
 		cacheDir = "/mnt/jellyfin/cache";
-		dataDir = "/mnt/nas/LAK132/Jellfin";
+		dataDir = "/mnt/nas/LAK132/Jellyfin";
 		hardwareAcceleration = {
 			enable = true;
 			device = "/dev/dri/by-path/pci-0000:41:00.0-render";
