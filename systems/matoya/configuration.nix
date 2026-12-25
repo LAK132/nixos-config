@@ -7,6 +7,20 @@
 		supportedFilesystems = [ "ntfs" ];
 	};
 
+	fileSystems."/mnt/minfilia" = {
+		device = "lak132@minfilia.lan:/mnt/nas";
+		fsType = "sshfs";
+		options = [
+			"allow_other"
+			"noatime"
+			"_netdev"
+			"x-systemd.automount"
+			"reconnect"
+			"ServerAliveInterval=15"
+			"IdentityFile=/var/secrets/minfilia_id_rsa"
+		];
+	};
+
 	# --- networking ---
 
 	networking = {
