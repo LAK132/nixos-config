@@ -105,6 +105,13 @@
 		};
 	};
 
+	services.ps3netsrv = {
+		enable = true;
+		openFirewall = true;
+		whitelist = "192.168.88.*";
+		rootdirectory = "/mnt/ps3/games";
+	};
+
 	virtualisation.arion = {
 		backend = "docker";
 		projects.nginx-hosting.settings = {

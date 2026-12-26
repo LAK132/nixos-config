@@ -3,6 +3,7 @@
 		lak.url = "github:LAK132/lak";
 		binex.url = "github:LAK132/binex";
 		rye.url = "github:LAK132/rye";
+		ps3netsrv.url = "github:LAK132/ps3netsrv-nix";
 	};
 	outputs = { self, nixpkgs, ... }@inputs:
 	let
@@ -18,6 +19,7 @@
 				./media.nix
 				(importApply ./multimedia.nix)
 				./office.nix
+				inputs.ps3netsrv.nixosModules.default
 				./reverse-engineering.nix
 				./social.nix
 			];
