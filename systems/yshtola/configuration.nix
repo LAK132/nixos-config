@@ -8,6 +8,7 @@
 		binfmt.emulatedSystems = [ "aarch64-linux" ];
 	};
 
+	programs.fuse.userAllowOther = true;
 	fileSystems."/mnt/minfilia" = {
 		device = "lak132@minfilia.lan:/mnt/nas";
 		fsType = "sshfs";
@@ -15,9 +16,17 @@
 			"allow_other"
 			"noatime"
 			"_netdev"
+			"noauto"
+			"nofail"
 			"x-systemd.automount"
+			"x-systemd.idle-timeout=600"
+			"x-systemd.device-timeout=10s"
+			"x-systemd.mount-timeout=15s"
 			"reconnect"
 			"ServerAliveInterval=15"
+			"ServerAliveCountMax=3"
+			"ConnectTimeout=10"
+			"StrictHostKeyChecking=accept-new"
 			"IdentityFile=/var/secrets/minfilia_id_rsa"
 		];
 	};
