@@ -33,7 +33,7 @@
 					config = system.config or {};
 				};
 			in
-			nixpkgs.lib.nixosSystem {
+			system.nixpkgs.lib.nixosSystem {
 				modules =
 					[ { nixpkgs.pkgs = pkgs; } ] ++
 					extra-modules ++
