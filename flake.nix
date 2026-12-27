@@ -23,7 +23,8 @@
 				modules = extra-modules ++ [ nixosModules.${name} ];
 			});
 
-		mkCrossNixosSystem = buildSystem: name: system:
+		mkCrossNixosSystem = name: system: extra-modules:
+			forAllSystems (buildSystem:
 			let
 				pkgs = import system.nixpkgs {
 					localSystem = buildSystem;
@@ -32,31 +33,32 @@
 					config = system.config or {};
 				};
 			in
-			(extra-modules: nixpkgs.lib.nixosSystem {
+			nixpkgs.lib.nixosSystem {
 				modules =
 					[ { nixpkgs.pkgs = pkgs; } ] ++
 					extra-modules ++
 					[ nixosModules.${name} ];
 			});
 
-		nativeConfigurations = (builtins.mapAttrs (name: system:
-			mkNixosSystem name system) systems);
-
-		packageSystems =
+		crossSystems =
 			lib.filterAttrs (_: s: s?packages && s.packages?default) systems;
 
-		crossConfigurations = forAllSystems (buildSystem:
-			(builtins.mapAttrs (name: system:
-				(extra-modules:
-					system.packages.default
-						((mkCrossNixosSystem buildSystem name system) extra-modules)))
-				packageSystems));
+		configurations =
+			(builtins.mapAttrs mkNixosSystem systems) //
+			(builtins.mapAttrs mkCrossNixosSystem crossSystems);
+
+		packageConfigurations = confs:
+			forAllSystems (buildSystem:
+				(builtins.mapAttrs (name: system:
+					system.packages.default confs.${name}.${buildSystem})
+					(lib.filterAttrs (n: _: confs?${n}) crossSystems)));
 	in
 	{
 		inherit nixosModules;
 
-		nixosConfigurations = nativeConfigurations;
+		nixosConfigurations = configurations;
 
-		packages = crossConfigurations;
+		# packages = nixos-config.packages self.nixosConfigurations;
+		packages = packageConfigurations;
 	};
 }
