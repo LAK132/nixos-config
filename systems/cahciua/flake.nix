@@ -2,7 +2,7 @@
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs?ref=3fdc06c3f3be9f93c4b872764f30372495f0cc58";
 		kernel-src = {
-			url = "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.65.tar.xz";
+			url = "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.6.tar.xz";
 			flake = false;
 		};
 		ps3-nix = {
@@ -15,7 +15,7 @@
 	let
 		kernel = {
 			src = kernel-src;
-			version = "6.18.65";
+			version = "7.3.6";
 		};
 	in
 	{
