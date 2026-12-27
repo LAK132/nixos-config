@@ -28,7 +28,7 @@
 			let
 				pkgs = import system.nixpkgs {
 					localSystem = buildSystem;
-					crossSystem = system.system;
+					crossSystem = system.platform or system.system;
 					overlays = system.overlays or [];
 					config = system.config or {};
 				};
@@ -36,6 +36,9 @@
 			system.nixpkgs.lib.nixosSystem {
 				modules =
 					[ { nixpkgs.pkgs = pkgs; } ] ++
+					(lib.optionals (system?platform) [ {
+						nixpkgs.hostPlatform = system.nixpkgs.lib.mkForce system.platform;
+					} ]) ++
 					extra-modules ++
 					[ nixosModules.${name} ];
 			});

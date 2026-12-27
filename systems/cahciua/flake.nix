@@ -20,6 +20,12 @@
 	in
 	{
 		system = "powerpc64-linux";
+		platform = nixpkgs.lib.systems.examples.ppc64-elfv1 // {
+			gcc = {
+				cpu = "cell";
+				tune = "cell";
+			};
+		};
 		nixosModule = {
 			imports = [
 				(ps3-nix.lib.mkPs3Module kernel)
