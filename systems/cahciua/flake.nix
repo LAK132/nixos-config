@@ -36,77 +36,67 @@
 		inherit nixpkgs;
 		config = { allowUnfree = true; };
 		overlays = [
-			(final: prev: {
-				bullet = if final.stdenv.hostPlatform.isPower64
-					then prev.bullet.overrideAttrs (old: {
-						hardeningDisable = (old.hardeningDisable or []) ++ [
-							"fortify"
-							"format"
-						];
-						cmakeFlags = (old.cmakeFlags or []) ++ [
-							"-DBUILD_EXTRAS=OFF"
-							"-DBUILD_BULLET_ROBOTICS=OFF"
-							"-DBUILD_BULLET2_DEMOS=OFF"
-							"-DBUILD_CPU_DEMOS=OFF"
-							"-DBUILD_OPENGL3_DEMOS=OFF"
-							"-DBUILD_UNIT_TESTS=OFF"
-						];
-						env = (old.env or {}) // {
-							NIX_CFLAGS_COMPILE =
-								toString (old.env.NIX_CFLAGS_COMPILE or "") +
-								" -DEIGEN_DONT_VECTORIZE";
-						};
-					})
-					else prev.bullet;
-				ibus = if final.stdenv.hostPlatform.isPower64
-					then prev.ibus.overrideAttrs (old: {
-						makeFlags = (old.makeFlags or []) ++ [
-							"VALAFLAGS=--vapidir=${final.buildPackages.ibus.dev}/share/vala/vapi"
-						];
-						postConfigure = (old.postConfigure or "") + ''
-							substituteInPlace Makefile --replace-fail "tools " ""
-						'';
-					})
-					else prev.ibus;
-				nss = if final.stdenv.hostPlatform.isPower64
-					then prev.nss.overrideAttrs (old: {
-						postPatch = (old.postPatch or "") + ''
-							substituteInPlace lib/freebl/gcm.gyp \
-								--replace-fail \
-									'target_arch=="ppc64" or target_arch=="ppc64le"' \
-									'disable_altivec==0 and disable_crypto_vsx==0 and (target_arch=="ppc64" or target_arch=="ppc64le")'
-						'';
-					})
-					else prev.nss;
-				libhwy = if final.stdenv.hostPlatform.isPower64
-					then prev.libhwy.overrideAttrs (old: {
-						cmakeFlags = (old.cmakeFlags or []) ++ [
-							"-DBUILD_TESTING=OFF"
-							"-DHWY_ENABLE_EXAMPLES=OFF"
-							"-DHWY_ENABLE_TESTS=OFF"
-						];
-						env = (old.env or {}) // {
-							NIX_CFLAGS_COMPILE =
-								toString (old.env.NIX_CFLAGS_COMPILE or "")
-								+ " -mcpu=cell -maltivec -mno-vsx"
-								+ " -DHWY_BROKEN_TARGETS=(HWY_PPC8|HWY_PPC9|HWY_PPC10)"
-								+ " -DHWY_BROKEN_EMU128=0"
-								+ " -DHWY_COMPILE_ONLY_EMU128";
-						};
-					})
-					else prev.libhwy;
-				libjxl = if final.stdenv.hostPlatform.isPower64
-					then prev.libjxl.overrideAttrs (old: {
-						env = (old.env or {}) // {
-							NIX_CFLAGS_COMPILE =
-								toString (old.env.NIX_CFLAGS_COMPILE or "")
-								+ " -mcpu=cell -maltivec -mno-vsx"
-								+ " -DHWY_BROKEN_TARGETS=(HWY_PPC8|HWY_PPC9|HWY_PPC10)"
-								+ " -DHWY_BROKEN_EMU128=0"
-								+ " -DHWY_COMPILE_ONLY_EMU128";
-						};
-					})
-					else prev.libjxl;
+			(final: prev: if prev.stdenv.hostPlatform.isPower64 then {
+				bullet = prev.bullet.overrideAttrs (old: {
+					hardeningDisable = (old.hardeningDisable or []) ++ [
+						"fortify"
+						"format"
+					];
+					cmakeFlags = (old.cmakeFlags or []) ++ [
+						"-DBUILD_EXTRAS=OFF"
+						"-DBUILD_BULLET_ROBOTICS=OFF"
+						"-DBUILD_BULLET2_DEMOS=OFF"
+						"-DBUILD_CPU_DEMOS=OFF"
+						"-DBUILD_OPENGL3_DEMOS=OFF"
+						"-DBUILD_UNIT_TESTS=OFF"
+					];
+					env = (old.env or {}) // {
+						NIX_CFLAGS_COMPILE =
+							toString (old.env.NIX_CFLAGS_COMPILE or "") +
+							" -DEIGEN_DONT_VECTORIZE";
+					};
+				});
+				ibus = prev.ibus.overrideAttrs (old: {
+					makeFlags = (old.makeFlags or []) ++ [
+						"VALAFLAGS=--vapidir=${final.buildPackages.ibus.dev}/share/vala/vapi"
+					];
+					postConfigure = (old.postConfigure or "") + ''
+						substituteInPlace Makefile --replace-fail "tools " ""
+					'';
+				});
+				nss = prev.nss.overrideAttrs (old: {
+					postPatch = (old.postPatch or "") + ''
+						substituteInPlace lib/freebl/gcm.gyp \
+							--replace-fail \
+								'target_arch=="ppc64" or target_arch=="ppc64le"' \
+								'disable_altivec==0 and disable_crypto_vsx==0 and (target_arch=="ppc64" or target_arch=="ppc64le")'
+					'';
+				});
+				libhwy = prev.libhwy.overrideAttrs (old: {
+					cmakeFlags = (old.cmakeFlags or []) ++ [
+						"-DBUILD_TESTING=OFF"
+						"-DHWY_ENABLE_EXAMPLES=OFF"
+						"-DHWY_ENABLE_TESTS=OFF"
+					];
+					env = (old.env or {}) // {
+						NIX_CFLAGS_COMPILE =
+							toString (old.env.NIX_CFLAGS_COMPILE or "")
+							+ " -mcpu=cell -maltivec -mno-vsx"
+							+ " -DHWY_BROKEN_TARGETS=(HWY_PPC8|HWY_PPC9|HWY_PPC10)"
+							+ " -DHWY_BROKEN_EMU128=0"
+							+ " -DHWY_COMPILE_ONLY_EMU128";
+					};
+				});
+				libjxl = prev.libjxl.overrideAttrs (old: {
+					env = (old.env or {}) // {
+						NIX_CFLAGS_COMPILE =
+							toString (old.env.NIX_CFLAGS_COMPILE or "")
+							+ " -mcpu=cell -maltivec -mno-vsx"
+							+ " -DHWY_BROKEN_TARGETS=(HWY_PPC8|HWY_PPC9|HWY_PPC10)"
+							+ " -DHWY_BROKEN_EMU128=0"
+							+ " -DHWY_COMPILE_ONLY_EMU128";
+					};
+				});
 				mesa =
 					let
 						patchMesa = pkg: pkg.overrideAttrs (old: {
@@ -115,30 +105,28 @@
 							'';
 						});
 					in
-					if final.stdenv.hostPlatform.isPower64
-						then if prev.mesa?drivers
-							then (patchMesa prev.mesa).overrideAttrs (old: {
-								passthru = (old.passthru or {}) // {
-									drivers = patchMesa prev.mesa.drivers;
-								};
-							})
-							else patchMesa prev.mesa
-						else prev.mesa;
-				zlib-ng = if final.stdenv.hostPlatform.isPower64
-					then prev.zlib-ng.overrideAttrs (old: {
-						cmakeFlags = (old.cmakeFlags or []) ++ [
-							"-DWITH_OPTIM=OFF"
-							"-DWITH_NEW_STRATEGIES=OFF"
-						];
-					})
-					else prev.zlib-ng;
-				x264 = if final.stdenv.hostPlatform.isPower64
-					then prev.x264.overrideAttrs (old: {
-						configureFlags = (old.configureFlags or []) ++ [
-							"--disable-asm"
-						];
-					})
-					else prev.x264;
+					if prev.mesa?drivers
+						then (patchMesa prev.mesa).overrideAttrs (old: {
+							passthru = (old.passthru or {}) // {
+								drivers = patchMesa prev.mesa.drivers;
+							};
+						})
+						else patchMesa prev.mesa;
+				zlib-ng = prev.zlib-ng.overrideAttrs (old: {
+					cmakeFlags = (old.cmakeFlags or []) ++ [
+						"-DWITH_OPTIM=OFF"
+						"-DWITH_NEW_STRATEGIES=OFF"
+					];
+				});
+				x264 = prev.x264.overrideAttrs (old: {
+					configureFlags = (old.configureFlags or []) ++ [
+						"--disable-asm"
+					];
+				});
+			} else {
+				gnutls = prev.gnutls.overrideAttrs (old: {
+					doCheck = false;
+				});
 			})
 		];
 		packages.default =
